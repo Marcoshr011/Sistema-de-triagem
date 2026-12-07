@@ -38,7 +38,7 @@ O **MedFlow Triagem** centraliza recepção, triagem e atendimento médico em um
 
 ## 🧱 Arquitetura modular
 
-Aplicação **100% client-side** em **HTML5**, **CSS3** (Flexbox/Grid, alto contraste) e **JavaScript Vanilla com ES Modules**, sem frameworks ou etapas de build.
+Aplicação **100% client-side** em **HTML5**, **CSS3** (Flexbox/Grid, alto contraste) e **JavaScript Vanilla (ES Modules)**, **sem dependências externas** e com persistência em **`localStorage`**.
 
 ```text
 src/
@@ -63,17 +63,13 @@ src/
 
 ## ▶️ Como rodar localmente
 
-Como o projeto utiliza **ES Modules**, é necessário servi-lo via servidor HTTP local (abrir `index.html` diretamente com `file://` é bloqueado pelo navegador).
+Como o projeto utiliza **ES Modules**, sirva os arquivos via servidor HTTP local (como a extensão **Live Server** do VS Code ou **`npx serve`**):
 
 ```bash
 git clone https://github.com/Marcoshr011/Sistema-de-triagem.git
 cd Sistema-de-triagem
 
-# Opção 1: Python
-python3 -m http.server 8080
-
-# Opção 2: Node.js
 npx serve .
 ```
 
-Acesse `http://localhost:8080` (ou a porta exibida no terminal). Os dados de demonstração são carregados automaticamente na primeira execução.
+Ou abra a pasta no VS Code e clique em **Go Live** (Live Server). Os dados de demonstração são carregados automaticamente no `localStorage`.

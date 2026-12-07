@@ -36,7 +36,7 @@ h1, h2 { margin: 0; line-height: 1.2; }
 /* Header */
 .app-header {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: .75rem 1rem; padding: .875rem 1rem; max-width: 100%;
+  gap: .75rem 1rem; padding: .875rem 1rem; width: 100%; max-width: 100%;
   background: var(--surface); border-bottom: 2px solid var(--border);
 }
 .brand { font-size: 1.5rem; }
