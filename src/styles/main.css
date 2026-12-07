@@ -36,7 +36,8 @@ h1, h2 { margin: 0; line-height: 1.2; }
 /* Header */
 .app-header {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: var(--gap); padding: 1rem 1.5rem; background: var(--surface); border-bottom: 2px solid var(--border);
+  gap: .75rem 1rem; padding: .875rem 1rem; max-width: 100%;
+  background: var(--surface); border-bottom: 2px solid var(--border);
 }
 .brand { font-size: 1.5rem; }
 .brand span { color: var(--primary); }
@@ -168,7 +169,7 @@ body[data-active-role]:not([data-active-role="RECEPTION"]) .panel--queue { grid-
 }
 
 /* Audit / Record / Reset */
-.header-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.header-actions { display: flex; gap: .5rem; flex-wrap: wrap; max-width: 100%; }
 .modal--wide { width: min(1000px, 95vw); }
 .table-wrap { max-height: 65vh; overflow: auto; margin-top: 1rem; }
 .data-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
