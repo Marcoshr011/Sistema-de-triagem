@@ -1,9 +1,11 @@
 import {
-  getPatients, getQueue, createPatient, updateQueueStatus, seedPatients, QUEUE_STATUS,
+  getPatients, getQueue, createPatient, updateQueueStatus, seedPatients, resetDemo, QUEUE_STATUS,
 } from './services/storageService.js';
 import { mockPatients } from './utils/mockData.js';
 import { ROLES, buildQueueItems, renderQueue, renderMetrics, bindQueueActions } from './ui/queueView.js';
 import { createTriageModal } from './ui/triageModal.js';
+import { createAuditModal } from './ui/auditModal.js';
+import { createPatientRecord } from './ui/patientRecord.js';
 
 const ROLE_KEY = 'medflow.activeRole';
 const REFRESH_MS = 30000;
@@ -65,6 +67,7 @@ function handleQueueAction(action, patientId) {
   const role = getRole();
   try {
     if (action === 'triage') return triageModal.open(patientId);
+    if (action === 'record') return patientRecord.open(patientId);
     if (action === 'startCare') updateQueueStatus(patientId, QUEUE_STATUS.IN_CARE, role);
     if (action === 'discharge') updateQueueStatus(patientId, QUEUE_STATUS.DISCHARGED, role);
     announce(action === 'startCare' ? 'Atendimento iniciado.' : 'Atendimento finalizado.');
@@ -82,10 +85,22 @@ const triageModal = createTriageModal({
   },
 });
 
+const auditModal = createAuditModal();
+const patientRecord = createPatientRecord();
+
+function handleResetDemo() {
+  if (!window.confirm('Resetar a demonstração? Todos os pacientes e logs serão apagados.')) return;
+  resetDemo(mockPatients, getRole(), ROLES.NURSE);
+  announce('Demonstração resetada com os dados iniciais.');
+  render();
+}
+
 function init() {
   seedPatients(mockPatients, ROLES.NURSE);
   els.role.addEventListener('change', (e) => setRole(e.target.value));
   els.registerForm.addEventListener('submit', handleRegister);
+  document.getElementById('openAudit').addEventListener('click', () => auditModal.open());
+  document.getElementById('resetDemo').addEventListener('click', handleResetDemo);
   bindQueueActions(els.queue, handleQueueAction);
   window.addEventListener('storage', render);
   setInterval(render, REFRESH_MS);

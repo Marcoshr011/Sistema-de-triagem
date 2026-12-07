@@ -62,7 +62,7 @@ function renderVitals(vitals, alerts = []) {
 }
 
 function renderActions(role, item) {
-  const buttons = ACTIONS[role]?.[item.state] ?? [];
+  const buttons = [...(ACTIONS[role]?.[item.state] ?? []), { action: 'record', label: 'Ficha', variant: 'ghost' }];
   return buttons
     .map(({ action, label, variant }) =>
       `<button type="button" class="btn btn--${variant}" data-action="${action}"

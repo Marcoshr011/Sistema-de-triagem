@@ -127,3 +127,11 @@ export function seedPatients(patients, role) {
 export function clearData() {
   [KEYS.patients, KEYS.queue].forEach((key) => localStorage.removeItem(key));
 }
+
+/** Demo-only: wipes all tables (audit included) and reseeds; the reset itself is logged first. */
+export function resetDemo(patients, role, seedRole = role) {
+  requireRole(role);
+  Object.values(KEYS).forEach((key) => localStorage.removeItem(key));
+  appendLog({ role, action: 'DEMO_RESET', patientId: null });
+  seedPatients(patients, seedRole);
+}

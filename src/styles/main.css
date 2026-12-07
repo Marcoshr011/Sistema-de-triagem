@@ -166,3 +166,25 @@ body[data-active-role]:not([data-active-role="RECEPTION"]) .panel--queue { grid-
 @media (forced-colors: active) {
   .badge, .queue-item, .metric-card { border: 2px solid CanvasText; }
 }
+
+/* Audit / Record / Reset */
+.header-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.modal--wide { width: min(1000px, 95vw); }
+.table-wrap { max-height: 65vh; overflow: auto; margin-top: 1rem; }
+.data-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.data-table th, .data-table td { padding: .5rem; text-align: left; border-bottom: 1px solid var(--border); }
+.data-table thead th { position: sticky; top: 0; background: var(--surface-alt); }
+.record-body h3 { margin: 1rem 0 .5rem; font-size: 1.1rem; }
+.record-grid { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: 0; }
+.record-grid dt { color: var(--text-muted); }
+.record-grid dd { margin: 0; }
+.record-history { margin: 0; padding-left: 1.25rem; }
+
+@media print {
+  body > *:not(#recordModal) { display: none !important; }
+  #recordModal { position: static; width: 100%; border: 0; color: #000; background: #fff; }
+  #recordModal::backdrop { display: none; }
+  .no-print { display: none !important; }
+  .record-grid dt, .vital-label { color: #333; }
+  .vital--critical, .alert-box { background: #fff; color: #000; }
+}
